@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Products</h1>
+
+<a href="{% url 'product_create' %}">➕ Create</a>
+
+{% if product.image %}
+    <img src="{{ product.image.url }}" width="150">
+{% endif %}
+
+<ul>
+    {% for product in products %}
+        <li>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }} - {{ product.price }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+

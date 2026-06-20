@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Update Product</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" value="{{ product.name }}"><br>
+    <input type="text" name="price" value="{{ product.price }}"><br>
+    <textarea name="description">{{ product.description }}</textarea><br>
+
+    <button type="submit">Update</button>
+</form>
+
+{% endblock %}
